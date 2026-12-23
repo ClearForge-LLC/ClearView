@@ -56,6 +56,23 @@ The plans behind it are the [north star](docs/northstar.md), the [architecture](
 
 The site grew up in GalacticChristianity and moved here in December 2026. Its earlier history is [in that repository](https://github.com/ClearForge-LLC/GalacticChristianity/commits/488f13b037876278ea91f70b43b0b24b7104c582).
 
+## License
+
+**Only the code is open source. The writing is not.**
+
+| What | Where | Terms |
+|---|---|---|
+| Code and tooling | `site/*.py`, `site/tests/`, `.github/workflows/`, and the JavaScript, CSS, HTML and configuration files in `site/src/` | [Apache License 2.0](LICENSES/Apache-2.0.txt), copyright 2026 ClearForge LLC ([`NOTICE`](NOTICE)) |
+| The papers, the essays, the booklet and all other writing | `ClearView_v4_0.md`, `history/`, `docs/`, the read-mes and guides, `site/src/corrections.json` | All rights reserved |
+| Icons and the share card | the `.svg` files in `site/src/` | All rights reserved |
+| The built site | `site/dist/` | Holds copies of the papers, the essays, the booklet and the passages, so the code license does not cover its content. The scripts and styles in it are copies of the code and keep the code's terms. |
+
+Where a piece of the writing or of scripture appears inside a code or test file, the code license does not cover that text either.
+
+**Scripture.** The King James Version and the Textus Receptus Greek are in the public domain and are not ours to license. The papers and essays also quote modern Bible versions, which belong to their publishers. The modern English of the 329 passages comes from [WordsOfJesus](https://github.com/ClearForge-LLC/WordsOfJesus), under the terms stated there.
+
+**Third-party material.** No outside fonts, images or code are bundled. The site uses the fonts already on the reader's device.
+
 ## Credit
 
 Version 4.0 is authored by Scotty and Claude, and its Provenance section says how it was written. The wider project, the reading site included, is Scotty's work with four AI models: Claude, Grok, Gemini and ChatGPT. Editorial responsibility for the text is his.

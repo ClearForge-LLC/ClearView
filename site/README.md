@@ -4,6 +4,8 @@ Zero-dependency, fail-closed static web application and print-ready chapbook gen
 
 The build reads the two other repositories as sibling folders. Check them out beside this one, at the commits pinned in `.github/workflows/clearview.yml`.
 
+The code here is under the Apache License 2.0. The papers, essays, booklet and passages it builds from are not, and neither are their copies in `dist/`. See [License](../README.md#license).
+
 ## Build & Verify
 
 ```bash
