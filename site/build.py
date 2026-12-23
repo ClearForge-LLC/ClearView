@@ -5,7 +5,8 @@ Zero external dependencies (Python 3 stdlib only). Produces a deterministic, byt
 static bundle under dist/ with a SHA-256 manifest of every input and output file.
 
 Usage:
-    python3 build.py [--out dist] [--gc-dir ..] [--woj-dir ../../WordsOfJesus]
+    python3 build.py [--out dist] [--cv-file ../ClearView_v4_0.md]
+                     [--gc-dir ../../GalacticChristianity] [--woj-dir ../../WordsOfJesus]
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from typing import Any
 
 SITE_DIR = pathlib.Path(__file__).resolve().parent
 SRC_DIR = SITE_DIR / "src"
+CV_FILE = SITE_DIR.parent / "ClearView_v4_0.md"
 
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 SECTION_RE = re.compile(r"^## (\d+)\.\s+(.+)$")
@@ -710,6 +712,7 @@ def build_site(
     woj_dir: pathlib.Path,
     out_dir: pathlib.Path,
     audio_manifest_path: pathlib.Path | None = None,
+    cv_path: pathlib.Path = CV_FILE,
 ) -> dict[str, Any]:
     passages, misunderstandings, woj_hashes = load_and_verify_woj(woj_dir)
     ot_sources, ot_sources_hash = load_and_verify_ot_sources(woj_dir)
@@ -718,7 +721,6 @@ def build_site(
     am_path = audio_manifest_path or (SRC_DIR / "audio-manifest.json")
     audio_manifest, audio_hash = load_and_verify_audio_manifest(am_path, valid_ids)
 
-    cv_path = gc_dir / "clearview" / "ClearView_v4_0.md"
     craft_path = gc_dir / "docs" / "WhatCorruptionCostsACraft_v1_0.md"
     rel_path = gc_dir / "docs" / "WhatCorruptionCostsARelationship_v1_0.md"
     justice_path = gc_dir / "docs" / "WhatCorruptionCostsJustice_v1_0.md"
@@ -744,6 +746,8 @@ def build_site(
     reading_paths = build_reading_paths(passages)
     ot_echo_books = build_ot_echo_books(passages)
 
+    # The ClearView and site/ names keep the GalacticChristianity prefix from before the
+    # move, so the move itself changes no published byte. Rename them with a new edition.
     input_hashes = {
         **woj_hashes,
         "GalacticChristianity/clearview/ClearView_v4_0.md": sha256_file(cv_path),
@@ -903,13 +907,16 @@ def build_site(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Fail-closed static site builder for ClearView + WordsOfJesus")
-    parser.add_argument("--gc-dir", type=pathlib.Path, default=SITE_DIR.parent)
+    parser.add_argument("--cv-file", type=pathlib.Path, default=CV_FILE)
+    parser.add_argument("--gc-dir", type=pathlib.Path, default=SITE_DIR.parent.parent / "GalacticChristianity")
     parser.add_argument("--woj-dir", type=pathlib.Path, default=SITE_DIR.parent.parent / "WordsOfJesus")
     parser.add_argument("--out", type=pathlib.Path, default=SITE_DIR / "dist")
     args = parser.parse_args()
 
     try:
-        manifest = build_site(args.gc_dir.resolve(), args.woj_dir.resolve(), args.out.resolve())
+        manifest = build_site(
+            args.gc_dir.resolve(), args.woj_dir.resolve(), args.out.resolve(), cv_path=args.cv_file.resolve()
+        )
     except BuildError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
         return 1

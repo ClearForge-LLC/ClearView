@@ -11,22 +11,23 @@ import sys
 import pytest
 
 SITE_DIR = pathlib.Path(__file__).resolve().parent.parent
-GC_DIR = SITE_DIR.parent
+CV_FILE = SITE_DIR.parent / "ClearView_v4_0.md"
+GC_DIR = SITE_DIR.parent.parent / "GalacticChristianity"
 WOJ_DIR = GC_DIR.parent / "WordsOfJesus"
 
 sys.path.insert(0, str(SITE_DIR))
 import build  # noqa: E402
 
 
-def clone_inputs(tmp_path: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path]:
+def clone_inputs(tmp_path: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
     gc = tmp_path / "GalacticChristianity"
     woj = tmp_path / "WordsOfJesus"
-    (gc / "clearview").mkdir(parents=True)
+    cv = tmp_path / "ClearView_v4_0.md"
     (gc / "docs").mkdir(parents=True)
     (woj / "data").mkdir(parents=True)
     (woj / "docs" / "notes").mkdir(parents=True)
 
-    shutil.copy2(GC_DIR / "clearview" / "ClearView_v4_0.md", gc / "clearview" / "ClearView_v4_0.md")
+    shutil.copy2(CV_FILE, cv)
     shutil.copy2(GC_DIR / "docs" / "WhatCorruptionCostsACraft_v1_0.md", gc / "docs" / "WhatCorruptionCostsACraft_v1_0.md")
     shutil.copy2(GC_DIR / "docs" / "WhatCorruptionCostsARelationship_v1_0.md", gc / "docs" / "WhatCorruptionCostsARelationship_v1_0.md")
     shutil.copy2(GC_DIR / "docs" / "WhatCorruptionCostsJustice_v1_0.md", gc / "docs" / "WhatCorruptionCostsJustice_v1_0.md")
@@ -38,7 +39,7 @@ def clone_inputs(tmp_path: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path]:
         shutil.copy2(WOJ_DIR / "data" / "ot_sources.json", woj / "data" / "ot_sources.json")
     shutil.copy2(WOJ_DIR / "docs" / "notes" / "misunderstandings-and-hidden-themes.md", woj / "docs" / "notes" / "misunderstandings-and-hidden-themes.md")
     shutil.copy2(WOJ_DIR / "docs" / "one-thing.md", woj / "docs" / "one-thing.md")
-    return gc, woj
+    return cv, gc, woj
 
 
 def test_clean_build_and_determinism(tmp_path: pathlib.Path) -> None:
@@ -128,60 +129,66 @@ def test_refuses_unknown_audio_manifest_act(tmp_path: pathlib.Path) -> None:
 
 
 def test_chapbook_refuses_missing_spoken_text(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
+    cv, gc, woj = clone_inputs(tmp_path)
     enr_path = woj / "data" / "enrichments.jsonl"
     rows = [json.loads(l) for l in enr_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows[0]["spoken_text"] = None
     rows[0]["status"] = "draft"
     enr_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
     with pytest.raises(build.BuildError, match="Chapbook export refused"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
+
+
+def test_refuses_missing_clearview(tmp_path: pathlib.Path) -> None:
+    cv, gc, woj = clone_inputs(tmp_path)
+    # An old copy inside the essays checkout must never stand in for the document here.
+    (gc / "clearview").mkdir()
+    shutil.move(cv, gc / "clearview" / cv.name)
+    with pytest.raises(build.BuildError, match="Missing ClearView source"):
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_refuses_unlabeled_clearview_section(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
-    cv = gc / "clearview" / "ClearView_v4_0.md"
+    cv, gc, woj = clone_inputs(tmp_path)
     original = cv.read_text(encoding="utf-8")
     changed, count = re.subn(r"^(## 3\. .+?) \[.*?\]$", r"\1", original, count=1, flags=re.M)
     assert count == 1 and original != changed, "negative test must actually mutate the heading"
     cv.write_text(changed, encoding="utf-8")
     with pytest.raises(build.BuildError, match="missing a required \\[E\\]/\\[I\\]/\\[S\\] label"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_refuses_broken_summary_table_link(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
-    cv = gc / "clearview" / "ClearView_v4_0.md"
+    cv, gc, woj = clone_inputs(tmp_path)
     original = cv.read_text(encoding="utf-8")
     changed, count = re.subn(r"^(\| Christians go to heaven forever \|[^\n]*?\| )4( \|)$", r"\g<1>99\2", original, count=1, flags=re.M)
     assert count == 1 and original != changed, "negative test must actually mutate the summary link"
     cv.write_text(changed, encoding="utf-8")
     with pytest.raises(build.BuildError, match="nonexistent section 99"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_refuses_dropped_retractions(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
-    cv = gc / "clearview" / "ClearView_v4_0.md"
+    cv, gc, woj = clone_inputs(tmp_path)
     text = cv.read_text(encoding="utf-8")
     text = text.replace("**Retracted from v3.3.**", "**Removed heading**")
     cv.write_text(text, encoding="utf-8")
     with pytest.raises(build.BuildError, match="retractions incomplete"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_refuses_enrichment_reference_drift(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
+    cv, gc, woj = clone_inputs(tmp_path)
     enr_path = woj / "data" / "enrichments.jsonl"
     rows = [json.loads(l) for l in enr_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows[0]["reference"] = "Matthew 99:99"
     enr_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
     with pytest.raises(build.BuildError, match="reference mismatch"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_refuses_unlinked_misunderstanding(tmp_path: pathlib.Path) -> None:
-    gc, woj = clone_inputs(tmp_path)
+    cv, gc, woj = clone_inputs(tmp_path)
     enr_path = woj / "data" / "enrichments.jsonl"
     rows = [json.loads(l) for l in enr_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     for r in rows:
@@ -189,7 +196,7 @@ def test_refuses_unlinked_misunderstanding(tmp_path: pathlib.Path) -> None:
             r["misunderstanding_id"] = None
     enr_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
     with pytest.raises(build.BuildError, match="Misunderstanding #1"):
-        build.build_site(gc, woj, tmp_path / "dist")
+        build.build_site(gc, woj, tmp_path / "dist", cv_path=cv)
 
 
 def test_cli_exits_nonzero_on_failure(tmp_path: pathlib.Path) -> None:

@@ -1,6 +1,8 @@
 # ClearView & Words of Jesus — Static Reading Experience & Chapbook
 
-Zero-dependency, fail-closed static web application and print-ready chapbook generator compiling directly from the audited primary repositories (`WordsOfJesus` and `GalacticChristianity`).
+Zero-dependency, fail-closed static web application and print-ready chapbook generator compiling from the ClearView document in this repository, the essays in `GalacticChristianity` and the passages in `WordsOfJesus`.
+
+The build reads the two other repositories as sibling folders. Check them out beside this one, at the commits pinned in `.github/workflows/clearview.yml`.
 
 ## Build & Verify
 

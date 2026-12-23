@@ -4,15 +4,13 @@ on:
   pull_request:
     paths:
       - 'site/**'
-      - 'clearview/**'
-      - 'docs/**'
+      - 'ClearView_v4_0.md'
       - '.github/workflows/clearview.yml'
   push:
     branches: [main]
     paths:
       - 'site/**'
-      - 'clearview/**'
-      - 'docs/**'
+      - 'ClearView_v4_0.md'
       - '.github/workflows/clearview.yml'
   workflow_dispatch:
 
@@ -31,6 +29,13 @@ jobs:
       - name: Check out exact edition
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          path: ClearView
+          persist-credentials: false
+      - name: Check out reviewed GalacticChristianity essays
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ClearForge-LLC/GalacticChristianity
+          ref: 488f13b037876278ea91f70b43b0b24b7104c582
           path: GalacticChristianity
           persist-credentials: false
       - name: Check out audited WordsOfJesus revision
@@ -57,7 +62,7 @@ jobs:
           current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
           [[ "$current" =~ ^[0-9a-f]{40}$ ]]
       - name: Rebuild and verify the committed edition
-        working-directory: GalacticChristianity
+        working-directory: ClearView
         run: |
           set -euo pipefail
           python3 site/build.py
@@ -68,12 +73,12 @@ jobs:
           node --check site/src/sw.js
           node site/tests/test_ui.js
       - name: Run browser regression checks
-        working-directory: GalacticChristianity
+        working-directory: ClearView
         run: |
           node -e 'if (typeof WebSocket !== "function") process.exit(1)'
           CHROME_BIN=google-chrome node site/tests/test_browser.cjs
       - name: Run fail-closed build tests
-        working-directory: GalacticChristianity
+        working-directory: ClearView
         run: |
           python3 -m venv "$RUNNER_TEMP/clearview-tests"
           "$RUNNER_TEMP/clearview-tests/bin/pip" install pytest==8.3.5
@@ -82,7 +87,7 @@ jobs:
   deploy:
     needs: verify
     if: >-
-      github.repository == 'ClearForge-LLC/GalacticChristianity' &&
+      github.repository == 'ClearForge-LLC/ClearView' &&
       github.ref == 'refs/heads/main' &&
       github.event_name != 'pull_request' &&
       vars.CLEARVIEW_AUTO_DEPLOY == 'true'

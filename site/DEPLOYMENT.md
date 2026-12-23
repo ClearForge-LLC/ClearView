@@ -2,7 +2,7 @@
 
 The two reading editions use Cloudflare Pages Direct Upload, projects
 `clearview` and `wordsofjesus`, both on branch `main`. The GitHub Actions workflow rebuilds from
-the reviewed revision and the pinned WordsOfJesus commit, verifies
+the reviewed revision and the pinned GalacticChristianity and WordsOfJesus commits, verifies
 that the build matches the committed output, checks its exact output
 inventory and hashes, and runs the build and UI regression tests.
 PR verification has no Cloudflare credentials. It checks the authenticated
@@ -38,6 +38,6 @@ or account administration. Rotate/revoke the dedicated credential when
 needed. The workflow will refuse to upload an older commit after a
 newer main is visible.
 
-To update the scripture corpus, review the new WordsOfJesus commit,
-update its pinned revision in the workflow, rebuild, and commit the
+To update the scripture corpus or the essays, review the new WordsOfJesus or
+GalacticChristianity commit, update its pinned revision in the workflow, rebuild, and commit the
 generated artifacts in the same PR. No daily scheduled deployment.

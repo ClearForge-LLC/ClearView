@@ -316,9 +316,8 @@ def render_clearview_booklet_html(
 """
 
 
-def export_clearview_booklet(gc_dir: pathlib.Path, woj_dir: pathlib.Path, out_path: pathlib.Path) -> dict[str, Any]:
+def export_clearview_booklet(cv_path: pathlib.Path, woj_dir: pathlib.Path, out_path: pathlib.Path) -> dict[str, Any]:
     passages, _, woj_hashes = build.load_and_verify_woj(woj_dir)
-    cv_path = gc_dir / "clearview" / "ClearView_v4_0.md"
     clearview = build.parse_clearview(cv_path)
     hashes = {**woj_hashes, "GalacticChristianity/clearview/ClearView_v4_0.md": build.sha256_file(cv_path)}
     doc = render_clearview_booklet_html(clearview, hashes, passages)
@@ -336,12 +335,12 @@ def export_clearview_booklet(gc_dir: pathlib.Path, woj_dir: pathlib.Path, out_pa
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Export print-ready ClearView v4.0 booklet HTML")
-    parser.add_argument("--gc-dir", type=pathlib.Path, default=SITE_DIR.parent)
+    parser.add_argument("--cv-file", type=pathlib.Path, default=build.CV_FILE)
     parser.add_argument("--woj-dir", type=pathlib.Path, default=SITE_DIR.parent.parent / "WordsOfJesus")
     parser.add_argument("--out", type=pathlib.Path, default=SITE_DIR / "dist" / "clearview-booklet.html")
     args = parser.parse_args()
     try:
-        res = export_clearview_booklet(args.gc_dir.resolve(), args.woj_dir.resolve(), args.out.resolve())
+        res = export_clearview_booklet(args.cv_file.resolve(), args.woj_dir.resolve(), args.out.resolve())
     except build.BuildError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}), file=sys.stderr)
         return 1
