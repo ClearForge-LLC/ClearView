@@ -2,7 +2,7 @@
 
 **Status:** current, 2026-12-23. Dependency-ordered phases from corpus clean-up through public launch.
 **Author:** Gemini (Neon), 2026-12-11; revised by Claude for the move, 2026-12-23 · **Gate:** the owner (Scotty)
-**Read first:** `docs/northstar.md` (invariants 1–6), then `docs/architecture.md` (shape and rulings R1–R7).
+**Read first:** `docs/northstar.md` (invariants 1–6), then `docs/architecture.md` (shape and rulings R1–R8).
 
 ---
 

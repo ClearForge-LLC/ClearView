@@ -76,7 +76,7 @@ def render_clearview_booklet_html(
         raise build.BuildError("ClearView booklet refused: §21 retractions incomplete")
 
     hashes: dict[str, str] = (
-        {"GalacticChristianity/clearview/ClearView_v4_0.md": source_provenance}
+        {"ClearView/ClearView_v4_0.md": source_provenance}
         if isinstance(source_provenance, str)
         else dict(source_provenance)
     )
@@ -319,7 +319,7 @@ def render_clearview_booklet_html(
 def export_clearview_booklet(cv_path: pathlib.Path, woj_dir: pathlib.Path, out_path: pathlib.Path) -> dict[str, Any]:
     passages, _, woj_hashes = build.load_and_verify_woj(woj_dir)
     clearview = build.parse_clearview(cv_path)
-    hashes = {**woj_hashes, "GalacticChristianity/clearview/ClearView_v4_0.md": build.sha256_file(cv_path)}
+    hashes = {**woj_hashes, "ClearView/ClearView_v4_0.md": build.sha256_file(cv_path)}
     doc = render_clearview_booklet_html(clearview, hashes, passages)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     raw = doc.encode("utf-8")

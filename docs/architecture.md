@@ -26,7 +26,7 @@ Measured 2026-12-23 with Python 3.13 and Node 22, against GalacticChristianity `
 | Build and integrity tests | `38` passed |
 | UI rendering test | passed |
 | Human audio recordings | none yet; browser speech preview active |
-| Publishing | Cloudflare Pages direct upload to `clearview.clearforge.dev` and `woj.clearforge.dev`, gated and off by default (`site/DEPLOYMENT.md`) |
+| Publishing | Cloudflare Pages direct upload to `clearview.clearforge.dev` and `woj.clearforge.dev`, always both together (R8). By hand; the automatic route is off (`site/DEPLOYMENT.md`) |
 
 The browser regression test needs Google Chrome and runs in CI.
 
@@ -75,6 +75,7 @@ The browser regression test needs Google Chrome and runs in CI.
 | R5 | `ClearLens` stays out of `site/build.py` and `site/src/` | Preserves the boundary between exegesis and speculative ML geometry. | 3 |
 | R6 | `site/dist/` is generated build output, never hand-edited | Prevents divergence between source and published HTML. | 5, 6 |
 | R7 | The site and the ClearView document share this repository; the document is read from the repository root, with no copy elsewhere | One master copy cannot drift from itself. | 5 |
+| R8 | `clearview.clearforge.dev` and `woj.clearforge.dev` are one release: same commit, published together, rolled back together, moved together | They are two views of one build. The Words of Jesus page links to every passage on ClearView, so changing one alone can break or contradict the other. | 5, 6 |
 
 ## 5. Seams and boundaries
 
@@ -102,8 +103,10 @@ Numbers are kept from the first version.
 
 | Date | Section | Change | Rationale |
 |---|---|---|---|
+| 2026-12-23 | §2, §4 | Added R8: the two public addresses are one release. Publishing row updated after the first publish from this repository. | The owner's ruling: the two sites come from the same source and stay together. |
+| 2026-12-23 | §3 | The manifest and booklet now name the document, the audio manifest and the corrections register as `ClearView/`. | Follows the row below; reaches the live sites with the next edition. |
 | 2026-12-23 | all | Moved from GalacticChristianity with the site. Added R7, extended R3 to the essays, re-measured §2, settled questions 1 and 4, added question 5. | The repository name now matches the site, and the site no longer lives inside one of its own sources. |
-| 2026-12-23 | §3 | The published manifest and booklet still name the document, the audio manifest and the corrections register with their old `GalacticChristianity/` prefix. | Kept so the move changes no published byte. To be renamed with the next edition. |
+| 2026-12-23 | §3 | The published manifest and booklet still name the document, the audio manifest and the corrections register with their old `GalacticChristianity/` prefix. | Kept so the move changes no published byte. Renamed since; see above. |
 | 2026-12-11 | §2, §3, §6 | Added the ClearView booklet, network-first `sw.js`, installable PWA, global search, deep links and bookmarks. | Completed P2 deliverables. |
 | 2026-12-11 | — | Initial architecture authored. | Recorded ground truth, rulings R1–R6, seams and open questions. |
 

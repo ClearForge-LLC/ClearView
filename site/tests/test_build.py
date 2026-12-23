@@ -229,7 +229,7 @@ def test_public_corrections_and_versioned_cache(tmp_path):
     assert len(data["clearview"]["retractions"]) == 9
     assert data["clearview"]["methodology"] and data["clearview"]["reading_list"]
     assert data["clearview"]["corrections"]
-    assert "GalacticChristianity/site/src/corrections.json" in manifest["inputs"]
+    assert "ClearView/site/src/corrections.json" in manifest["inputs"]
     for filename in ("styles.css", "app.js"):
         versioned = filename + "?v=" + manifest["outputs"][filename][:8]
         assert versioned in (out / "index.html").read_text()

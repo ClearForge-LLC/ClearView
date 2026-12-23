@@ -13,7 +13,38 @@ It preflights both existing projects and their active custom domains before
 any upload; a deployment is successful only when the shared chapbook and
 release integrity checks pass on both domains. The two uploads are not atomic.
 
-## One-time owner setup
+## Two sites, one release
+
+`clearview.clearforge.dev` and `woj.clearforge.dev` are two views of one
+build and always move together. The Words of Jesus page is `site/dist/chapbook.html`
+under its own address: it links to all 329 passages on ClearView, and ClearView
+serves the same page as its chapbook.
+
+- Publish both from the same commit, one straight after the other. Never publish one alone.
+- If either fails its check, roll back both.
+- Move, rename or retire one address only together with the other.
+- A release is done when the chapbook on both addresses is the same file, and
+  every passage link from the Words of Jesus page opens on ClearView.
+
+## Publishing by hand
+
+Automatic publishing is off, so a merge to main does not change either site.
+The current edition went live by hand on 2026-12-23, from commit `d8fb34c`.
+
+1. Start from a clean checkout of main, and run `python3 site/verify_dist.py`.
+2. Note the live deployment of both projects. Those two are the roll-back pair.
+3. Stage the Words of Jesus page as the workflow does: `chapbook.html` as
+   `index.html`, with `print.js` and `_headers`.
+4. Upload `site/dist` to `clearview`, then the staged folder to `wordsofjesus`,
+   both with branch `main` and the full commit hash.
+5. Compare every live file on both addresses with the build, and check the
+   security headers and the links between the two.
+
+Cloudflare can add its own visitor-counting script to pages it serves. The
+security policy blocks that script on purpose, since the north star allows no
+trackers (invariant 4). A browser may report that one blocked script.
+
+## One-time setup for automatic publishing
 
 1. Create a distinct Cloudflare API token with Account / Cloudflare
    Pages / Edit, scoped to the account that owns both Pages projects.

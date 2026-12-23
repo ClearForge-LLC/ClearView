@@ -4,7 +4,7 @@
 
 ClearView is a set of claims about what scripture says on topics where the popular teaching and the text part ways, plus a few lenses for making sense of the text, held loosely and labelled as such. It is written for a believer who reads the Bible seriously and has noticed that some of what they were taught does not appear in it. It is not a systematic theology, and it is not an apologetic.
 
-This repository is the document's home: the place to share it, correct it, and go deeper on it. It also holds the reading site at [clearview.clearforge.dev](https://clearview.clearforge.dev).
+This repository is the document's home: the place to share it, correct it, and go deeper on it. It also holds the reading site at [clearview.clearforge.dev](https://clearview.clearforge.dev) and its companion chapbook, [The Words of Jesus](https://woj.clearforge.dev). The two are built from the same source and always published together.
 
 ## Read it
 
