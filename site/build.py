@@ -746,18 +746,16 @@ def build_site(
     reading_paths = build_reading_paths(passages)
     ot_echo_books = build_ot_echo_books(passages)
 
-    # The ClearView and site/ names keep the GalacticChristianity prefix from before the
-    # move, so the move itself changes no published byte. Rename them with a new edition.
     input_hashes = {
         **woj_hashes,
-        "GalacticChristianity/clearview/ClearView_v4_0.md": sha256_file(cv_path),
+        "ClearView/ClearView_v4_0.md": sha256_file(cv_path),
         "GalacticChristianity/docs/WhatCorruptionCostsACraft_v1_0.md": sha256_file(craft_path),
         "GalacticChristianity/docs/WhatCorruptionCostsARelationship_v1_0.md": sha256_file(rel_path),
         "GalacticChristianity/docs/WhatCorruptionCostsJustice_v1_0.md": sha256_file(justice_path),
         "GalacticChristianity/docs/WhatCorruptionCostsAttention_v1_0.md": sha256_file(attention_path),
         "GalacticChristianity/docs/GalacticChristianity_v1_0.md": sha256_file(gc_path),
-        "GalacticChristianity/site/src/audio-manifest.json": audio_hash,
-        "GalacticChristianity/site/src/corrections.json": sha256_file(corrections_path),
+        "ClearView/site/src/audio-manifest.json": audio_hash,
+        "ClearView/site/src/corrections.json": sha256_file(corrections_path),
     }
     if ot_sources_hash:
         input_hashes["WordsOfJesus/data/ot_sources.json"] = ot_sources_hash

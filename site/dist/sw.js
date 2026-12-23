@@ -1,7 +1,7 @@
 // ClearView & Words of Jesus — Network-First Offline Service Worker.
 // Cache name is deterministically stamped by build.py from the build's SHA-256 outputs.
 
-const CACHE_NAME = "clearview-3a421eb01f51";
+const CACHE_NAME = "clearview-1ab054be704e";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

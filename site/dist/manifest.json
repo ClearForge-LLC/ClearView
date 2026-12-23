@@ -1,13 +1,13 @@
 {
   "inputs": {
-    "GalacticChristianity/clearview/ClearView_v4_0.md": "ee064a3d7e59e428a556ee4ae32d9d95d4322791cd120a8431a99e0055ed68b8",
+    "ClearView/ClearView_v4_0.md": "ee064a3d7e59e428a556ee4ae32d9d95d4322791cd120a8431a99e0055ed68b8",
+    "ClearView/site/src/audio-manifest.json": "9b081cdf079d79d8d098973114ddfb3cf73bb88319c9676b0ee482a285315a59",
+    "ClearView/site/src/corrections.json": "30a2340f8223df46698f8ef137b02ed2dfc3bdd911484141985031842a8f2327",
     "GalacticChristianity/docs/GalacticChristianity_v1_0.md": "c1d2cefc3f3b4d819eff203efc7530aca16ba491ea17c3b2713a523f2672ccf8",
     "GalacticChristianity/docs/WhatCorruptionCostsACraft_v1_0.md": "63d32de5d2a06a3dd9709cb39b69ca7494f0feec74b130acbdd67292fdec5b21",
     "GalacticChristianity/docs/WhatCorruptionCostsARelationship_v1_0.md": "8a3e14f7c3f9275d82b0938d5ff0b656294b84269cc7986d52bb5d191839227e",
     "GalacticChristianity/docs/WhatCorruptionCostsAttention_v1_0.md": "7d5e4a8db215e7019ffd628b85f0f2b22d9d4a9a31ec77d73a30a729f78ccbd8",
     "GalacticChristianity/docs/WhatCorruptionCostsJustice_v1_0.md": "925ae64001a05548688deac8ab09d69cf67fa766ecc4e95672c1d0dc98bf3d09",
-    "GalacticChristianity/site/src/audio-manifest.json": "9b081cdf079d79d8d098973114ddfb3cf73bb88319c9676b0ee482a285315a59",
-    "GalacticChristianity/site/src/corrections.json": "30a2340f8223df46698f8ef137b02ed2dfc3bdd911484141985031842a8f2327",
     "WordsOfJesus/data/enrichments.jsonl": "b97e8616a15e945bcb680e7350436bd60a097c00119405289b52da83d724a5ff",
     "WordsOfJesus/data/ot_sources.json": "455521fe6eb385608560dfc47c0abd090b08c8a76c1ad54fdaa24f08610e413c",
     "WordsOfJesus/data/passages.jsonl": "a8fe09707e7098066f9e44b82dee6b299cd68508628463f6aefd0dfc941c35cd",
@@ -19,7 +19,7 @@
     "app.js": "05c99463319fd34521fb017b850d6245df305d561fba400b177fe05eb191a55e",
     "apple-touch-icon.png": "06529f1617c6093ee899ec4f8fc91804fc3fdeb1d45b97b46bc00aa1b3247735",
     "chapbook.html": "185b083731f7aee11a92ae07ed03909a3822f23130581a8530b5e3bf81429935",
-    "clearview-booklet.html": "a844a0a697fde0edc8a1c5a829255d1478dda7dd3452d8e0b02d783fded37502",
+    "clearview-booklet.html": "66e2d667add585c5f963c615eb7e02b4dc14d77397d016763850f6a3e54c52f9",
     "data/audio-manifest.json": "553fc4a666a5f3d0579c03da19f089d0bcdad9c1232be821c14abd0dd6d6ed3b",
     "data/site-data.json": "1dd8366da2fcd93ad4818a6ff05a723b571bc33b61c2e2a75cc578b823b975f9",
     "icon-192.png": "0403abf3091d280dd0a87b2d26943680c780e91fce5171f8d91279f7099064dd",
@@ -35,7 +35,7 @@
     "recording-kit/audio-manifest.template.json": "9792717a440f6216bf8710722388b1568871efa8a7435097396c30d8ffdaf3c1",
     "recording-kit/cue-sheet.html": "daf5cb743d5a38109903a1ca04964d7b307b8e735be5d733ea4bc0cf45cd82a9",
     "styles.css": "f8c10c2d4b5b86a9a79c33591f00d7868a81e92607592bd082a7cd8aa2fc0c10",
-    "sw.js": "e90e117aa2e6f3303486fd793f3091a63dc8b4c4db60fa826b8041b1022956c4"
+    "sw.js": "2337614fe587642a04eb3343e4ee9653f3d085aa2adf50d9b3ac69d67805f786"
   },
   "schema_version": 1,
   "stats": {

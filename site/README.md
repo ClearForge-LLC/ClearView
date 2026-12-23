@@ -79,7 +79,9 @@ audibility and pause/resume/stop, and the native print/share dialogs.
 
 The interactive site and standalone chapbook are two presentations of the same
 pinned WordsOfJesus data. The generated `site/dist/chapbook.html` is the sole
-chapbook artifact; do not maintain a separate hand-edited copy.
+chapbook artifact; do not maintain a separate hand-edited copy. The two public
+sites are one release: publish, roll back and move them together
+([DEPLOYMENT.md](DEPLOYMENT.md)).
 
 The GitHub Actions workflow verifies the checked-in output and browser/pytest
 suite before publishing. Production publishing is gated by the repository
