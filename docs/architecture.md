@@ -97,12 +97,13 @@ Numbers are kept from the first version.
 | 2 | Who records the human narration | Owner | Open; blocks the P3 audio milestone |
 | 3 | Whether `site/dist/` should be built in CI and no longer committed | Owner | Open; committed for now, and CI proves it matches the sources |
 | 4 | Whether the site stays in GalacticChristianity | Owner | Settled 2026-12-23: it moved here |
-| 5 | License for the document and the code | Owner | Open; none is stated yet |
+| 5 | License for the document and the code | Owner | Code: settled 2026-12-23, Apache License 2.0. Writing: open; all rights reserved for now |
 
 ## 7. Amendments
 
 | Date | Section | Change | Rationale |
 |---|---|---|---|
+| 2026-12-23 | §6 | The code and tooling are licensed under Apache 2.0. The license text sits in `LICENSES/`, not at the repository root, so GitHub does not label the papers as open source. | The owner's decision; the writing quotes modern Bible versions whose terms have to be settled first. |
 | 2026-12-23 | §2, §4 | Added R8: the two public addresses are one release. Publishing row updated after the first publish from this repository. | The owner's ruling: the two sites come from the same source and stay together. |
 | 2026-12-23 | §3 | The manifest and booklet now name the document, the audio manifest and the corrections register as `ClearView/`. | Follows the row below; reaches the live sites with the next edition. |
 | 2026-12-23 | all | Moved from GalacticChristianity with the site. Added R7, extended R3 to the essays, re-measured §2, settled questions 1 and 4, added question 5. | The repository name now matches the site, and the site no longer lives inside one of its own sources. |
